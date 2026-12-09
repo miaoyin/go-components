@@ -63,7 +63,7 @@ func (s *Starter) Run(ctx context.Context) error {
             continue
         }
         compName := GetName(comp)
-        if !IsEnableable(comp){
+        if !SafeIsEnabled(comp){
             s.logger.Info("component disable, skip",
                 "index", compIdx, "name", compName)
             continue
