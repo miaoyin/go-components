@@ -2,6 +2,7 @@ package lifecycle
 
 import "sync"
 
+var _ ComponentProvider = (*Registry)(nil)
 
 //Registry 仅仅提供注册和列表
 // 具体能力通过断言获取
