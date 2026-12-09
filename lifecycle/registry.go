@@ -31,3 +31,28 @@ func (r *Registry) List() []any {
     copy(out, r.components)
     return out
 }
+
+
+//-------------------------------------
+//  工具函数
+//-------------------------------------
+
+func FindByName(r *Registry, name string) (any, bool) {
+    for _, c := range r.List() {
+        if named, ok := c.(Named); ok && named.Name() == name {
+            return c, true
+        }
+    }
+    return nil, false
+}
+
+//FilterByType 根据类型查找
+func FilterByType[T any](r *Registry) []T {
+    var res []T
+    for _, c := range r.List() {
+        if v, ok := c.(T); ok {
+            res = append(res, v)
+        }
+    }
+    return res
+}
